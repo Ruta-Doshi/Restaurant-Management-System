@@ -27,4 +27,4 @@ The database file `restaurant.db` is created automatically on first run.
 - `restaurant.db`: SQLite database
 
 ## About
-Maintained by Ruta Doshi. Originally developed as a two-person college mini project; rebuilt as a web application.
+Developed by Ruta Doshi
