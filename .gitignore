@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+
+# local database, created on first run
+/restaurant.db
+
+# editor / system files
+.vscode/
+.DS_Store
