@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Menu{% endblock %}
+{% block content %}
+<h1>Menu</h1>
+<form method="post" action="{{ url_for('add_item') }}" class="panel add-row">
+  <label>Item name<input name="name" required maxlength="60"></label>
+  <label>Price (₹)<input name="price" type="number" min="1" required></label>
+  <button class="btn">Add item</button>
+</form>
+<div class="panel">
+  <table>
+    <tr><th>Item</th><th>Price (₹)</th><th></th></tr>
+    {% for i in items %}
+    <tr>
+      <form method="post" action="{{ url_for('update_item', item_id=i['id']) }}" id="f{{ i['id'] }}"></form>
+      <td><input form="f{{ i['id'] }}" name="name" value="{{ i['item_name']|trim }}" required></td>
+      <td><input form="f{{ i['id'] }}" name="price" type="number" min="1" value="{{ i['price'] }}" required></td>
+      <td class="actions">
+        <button class="btn small" form="f{{ i['id'] }}">Save</button>
+        <button class="btn small danger" form="f{{ i['id'] }}" formnovalidate
+                formaction="{{ url_for('delete_item', item_id=i['id']) }}"
+                onclick="return confirm('Remove this item from the menu?')">Delete</button>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3" class="empty">No items yet. Add your first dish above.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

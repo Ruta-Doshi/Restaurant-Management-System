@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}New order{% endblock %}
+{% block content %}
+<h1>New order</h1>
+{% if not menu %}
+  <div class="panel empty">The menu is empty. <a href="{{ url_for('menu_page') }}">Add menu items</a> first.</div>
+{% else %}
+<form method="post" class="order-layout" id="orderForm">
+  <section class="grid">
+    {% for item in menu %}
+    <div class="dish" data-name="{{ item['item_name']|trim }}" data-price="{{ item['price'] }}">
+      <div class="dish-name">{{ item['item_name']|trim }}</div>
+      <div class="dish-price">₹{{ item['price'] }}</div>
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="Remove one">−</button>
+        <input type="number" name="qty_{{ item['id'] }}" value="0" min="0" max="50" readonly>
+        <button type="button" data-step="1" aria-label="Add one">+</button>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+  <aside class="cart">
+    <h2>Current order</h2>
+    <ul id="cartLines"><li class="empty">Nothing added yet.</li></ul>
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+    <button class="btn full" type="submit">Generate bill</button>
+  </aside>
+</form>
+<script>
+const dishes = document.querySelectorAll(".dish");
+function refresh() {
+  let total = 0, html = "";
+  dishes.forEach(d => {
+    const qty = +d.querySelector("input").value, price = +d.dataset.price;
+    d.classList.toggle("picked", qty > 0);
+    if (qty > 0) {
+      total += qty * price;
+      html += `<li><span>${d.dataset.name} × ${qty}</span><span>₹${qty * price}</span></li>`;
+    }
+  });
+  document.getElementById("cartLines").innerHTML = html || '<li class="empty">Nothing added yet.</li>';
+  document.getElementById("cartTotal").textContent = "₹" + total;
+}
+dishes.forEach(d => d.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  const input = d.querySelector("input");
+  input.value = Math.max(0, Math.min(50, +input.value + +b.dataset.step));
+  refresh();
+})));
+</script>
+{% endif %}
+{% endblock %}
