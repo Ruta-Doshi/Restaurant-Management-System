@@ -27,9 +27,6 @@ The database file `restaurant.db` is created automatically on first run, so the 
 - `static/style.css`: styling
 - `desktop-version/`: the original Tkinter version of this project (see its own README)
 
-## Known Limitations
-- There is no login yet, so anyone who can open the site can edit the menu or delete orders. Admin login is a planned improvement.
-- It uses a single SQLite file and Flask's development server, so it is meant for local use.
 
 <!--
 Screenshots: add your images to a `screenshots` folder, then remove the comment markers around this section.
@@ -42,4 +39,4 @@ Screenshots: add your images to a `screenshots` folder, then remove the comment 
 -->
 
 ## About
-Maintained by Ruta Doshi. Originally developed as a two-person college mini project; rebuilt as a web application.
+Maintained by Ruta Doshi.
