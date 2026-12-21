@@ -28,10 +28,10 @@ The database file `restaurant.db` is created automatically on first run, so the 
 - `desktop-version/`: the original Tkinter version of this project (see its own README)
 
 ## Screenshots
-![Dashboard](screenshots/dashboard.png)
-![New order](screenshots/new-order.png)
-![Bill](screenshots/bill.png)
-![Menu](screenshots/menu.png)
+![Dashboard](Screenshots/dashboard.png)
+![New order](Screenshots/new-order.png)
+![Bill](Screenshots/bill.png)
+![Menu](Screenshots/menu.png)
 
 
 ## About
