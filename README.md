@@ -17,7 +17,7 @@ Python, Flask, SQLite, HTML, CSS, JavaScript
 2. Open a terminal in the project folder (the one containing `app.py`).
 3. Run `pip install -r requirements.txt`.
 4. Run `python app.py` (on Windows you can use `py app.py`).
-5. Open http://127.0.0.1:5000 in your browser.
+5. Open `http://127.0.0.1:5000` in your browser (this works only while the app is running on your own computer).
 
 The database file `restaurant.db` is created automatically on first run, so the menu starts empty. Add your dishes on the **Menu** page.
 
@@ -27,19 +27,12 @@ The database file `restaurant.db` is created automatically on first run, so the 
 - `static/style.css`: styling
 - `desktop-version/`: the original Tkinter version of this project (see its own README)
 
-## Known Limitations
-- There is no login yet, so anyone who can open the site can edit the menu or delete orders. Admin login is a planned improvement.
-- It uses a single SQLite file and Flask's development server, so it is meant for local use.
-
-<!--
-Screenshots: add your images to a `screenshots` folder, then remove the comment markers around this section.
-
 ## Screenshots
-![Dashboard](screenshots/dashboard.png)
-![New order](screenshots/new-order.png)
-![Bill](screenshots/bill.png)
-![Menu](screenshots/menu.png)
--->
+![Dashboard](Screenshots/dashboard.png)
+![New order](Screenshots/new-order.png)
+![Bill](Screenshots/bill.png)
+![Menu](Screenshots/menu.png)
+
 
 ## About
-Maintained by Ruta Doshi. Originally developed as a two-person college mini project; rebuilt as a web application.
+Maintained by Ruta Doshi.
